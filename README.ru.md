@@ -4,7 +4,7 @@
 
 Библиотека и CLI на Go для чтения файлов `.StormReplay`. Проект разбирает MPQ-архив и внутренние бинарные протоколы Blizzard без привязки к одной сборке игры.
 
-Описания форматов вынесены в отдельный репозиторий: [hotsbuff/stormprotocol](https://github.com/hotsbuff/stormprotocol). В этом проекте они находятся в каталоге `schemas/` и используются при генерации кода и встраивании YAML-схем.
+Описания форматов берутся из [hotsbuff/stormprotocol](https://github.com/hotsbuff/stormprotocol). Подмодуль `schemas/` нужен для генерации кода. Go встраивает YAML из `protocol/builds/`, поэтому потребители модуля могут собирать его без подмодуля.
 
 ## Возможности
 
@@ -43,7 +43,7 @@ git submodule update --init --recursive
 git submodule update --remote schemas
 ```
 
-После обновления зафиксируйте изменённую ссылку на submodule коммитом в основном репозитории.
+После обновления выполните `make sync-build-schemas` и зафиксируйте ссылку на подмодуль вместе с YAML-файлами из `protocol/builds/`.
 
 ## Требования
 
@@ -171,7 +171,7 @@ protocol/          Типы и декодеры протокола Blizzard
 replay/            Высокоуровневый API реплея
 internal/formats/  Сгенерированный Kaitai Go-код
 cmd/hotsreplay/    CLI
-schemas.go         Встраивание YAML из репозитория схем
+schemas.go         Встраивание YAML-файлов из protocol/builds/
 ```
 
 ## Проверка

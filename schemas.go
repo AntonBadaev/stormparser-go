@@ -2,5 +2,7 @@ package stormparser
 
 import "embed"
 
-//go:embed schemas/protocol/builds/*.yaml
+const SchemaDirectory = "protocol/builds"
+
+//go:embed protocol/builds/*.yaml
 var SchemaFiles embed.FS

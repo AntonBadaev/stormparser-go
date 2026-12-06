@@ -8,10 +8,8 @@ import (
 	"github.com/hotsbuff/stormparser-go"
 )
 
-const schemaDirectory = "schemas/protocol/builds"
-
 func Latest() (*Schema, error) {
-	entries, err := stormparser.SchemaFiles.ReadDir(schemaDirectory)
+	entries, err := stormparser.SchemaFiles.ReadDir(stormparser.SchemaDirectory)
 	if err != nil {
 		return nil, err
 	}
@@ -37,7 +35,7 @@ func Latest() (*Schema, error) {
 }
 
 func Load(build uint32) (*Schema, error) {
-	data, err := stormparser.SchemaFiles.ReadFile(fmt.Sprintf("%s/%d.yaml", schemaDirectory, build))
+	data, err := stormparser.SchemaFiles.ReadFile(fmt.Sprintf("%s/%d.yaml", stormparser.SchemaDirectory, build))
 	if err != nil {
 		return nil, fmt.Errorf("protocol build %d is not embedded: %w", build, err)
 	}
